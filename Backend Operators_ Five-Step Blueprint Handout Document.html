@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Backend Blueprint - Backend Operators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary: #c51d34;
+        --dark: #2e2e30;
+        --gray: #808080;
+        --light: #f5f5f5;
+        --pro-tip-bg: #fff0f2;
+      }
+
+      body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 32px 80px;
+        position: relative;
+        box-sizing: border-box;
+        font-family: 'Open Sans', sans-serif;
+        color: var(--dark);
+        background-color: #ffffff;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: 'Montserrat', sans-serif;
+        margin-top: 0;
+        margin-bottom: 16px;
+      }
+
+      .header {
+        text-align: center;
+        padding-bottom: 24px;
+        border-bottom: 2px solid var(--primary);
+        margin-bottom: 32px;
+      }
+
+      .company-name {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--gray);
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      h1 {
+        color: var(--primary);
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        font-size: 18px;
+        color: var(--dark);
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .intro {
+        margin-bottom: 40px;
+      }
+
+      .intro h2 {
+        font-size: 24px;
+        color: var(--dark);
+      }
+
+      .step-card {
+        background-color: var(--light);
+        border-left: 6px solid var(--primary);
+        padding: 24px;
+        margin-bottom: 32px;
+        border-radius: 0 8px 8px 0;
+        box-sizing: border-box;
+      }
+
+      .step-card h3 {
+        color: var(--primary);
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      .step-card h3 span {
+        font-size: 28px;
+        font-weight: 800;
+        margin-right: 12px;
+        color: var(--primary);
+      }
+
+      ul {
+        margin-top: 12px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      li strong {
+        color: var(--dark);
+      }
+
+      .pro-tip {
+        background-color: var(--pro-tip-bg);
+        border-left: 4px solid var(--primary);
+        padding: 16px;
+        margin-top: 20px;
+        border-radius: 0 4px 4px 0;
+        font-size: 14px;
+      }
+
+      .pro-tip strong {
+        color: var(--primary);
+      }
+
+      .scorecard-section {
+        margin-top: 48px;
+        padding: 32px 0;
+        border-top: 2px solid var(--gray);
+      }
+
+      .scorecard-section h2 {
+        text-align: center;
+        font-size: 28px;
+        color: var(--dark);
+        margin-bottom: 8px;
+      }
+
+      .scorecard-subtitle {
+        text-align: center;
+        color: var(--gray);
+        font-style: italic;
+        margin-bottom: 32px;
+      }
+
+      .scorecard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .scorecard-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        background-color: var(--light);
+        padding: 16px;
+        border-radius: 6px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .scorecard-text {
+        font-size: 14px;
+        font-weight: 600;
+        padding-right: 16px;
+      }
+
+      .score-box {
+        width: 48px;
+        height: 36px;
+        border: 2px solid var(--gray);
+        border-radius: 4px;
+        background-color: #fff;
+        flex-shrink: 0;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--dark);
+        padding: 0 4px;
+        outline: none;
+        cursor: pointer;
+      }
+      .score-box:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(197,29,52,0.15);
+      }
+
+      .scoring-results {
+        background-color: var(--light);
+        padding: 24px;
+        border-radius: 8px;
+      }
+
+      .scoring-results h4 {
+        margin-top: 0;
+        font-size: 18px;
+      }
+
+      .scoring-results ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .scoring-results li {
+        padding: 8px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .scoring-results li:last-child {
+        border-bottom: none;
+      }
+
+      .final-offer {
+        background-color: var(--dark);
+        color: #ffffff;
+        padding: 48px 40px;
+        text-align: center;
+        border-radius: 8px;
+        margin-top: 48px;
+        position: relative;
+      }
+
+      .final-offer h2 {
+        color: #ffffff;
+        font-size: 32px;
+        margin-bottom: 16px;
+      }
+
+      .final-offer p {
+        font-size: 16px;
+        max-width: 600px;
+        margin: 0 auto 32px auto;
+        color: var(--light);
+      }
+
+      .cta-container {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        display: inline-block;
+        background-color: var(--primary);
+        color: #ffffff;
+        text-decoration: none;
+        padding: 16px 32px;
+        border-radius: 4px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 2px solid var(--primary);
+      }
+
+      .btn-secondary {
+        display: inline-block;
+        background-color: transparent;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 16px 32px;
+        border-radius: 4px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 2px solid #ffffff;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid #e0e0e0;
+        color: var(--gray);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 48px;
+      }
+
+      /* Decorative accent bar under header */
+      .accent-bar {
+        display: flex;
+        height: 6px;
+        margin-bottom: 32px;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .accent-bar span:nth-child(1) { background: var(--primary); flex: 3; }
+      .accent-bar span:nth-child(2) { background: var(--dark); flex: 1; }
+      .accent-bar span:nth-child(3) { background: var(--gray); flex: 1; }
+
+      /* Step label badge */
+      .step-label {
+        display: inline-block;
+        background-color: var(--primary);
+        color: #fff;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        padding: 3px 10px;
+        border-radius: 2px;
+        margin-bottom: 8px;
+      }
+
+      /* Score total box */
+      .score-total-row {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-top: 16px;
+        gap: 12px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--dark);
+      }
+      .score-total-box {
+        width: 64px;
+        height: 36px;
+        border: 2px solid var(--primary);
+        border-radius: 4px;
+        background: #fff;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .score-tier-label {
+        margin-top: 12px;
+        text-align: right;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 4px;
+        display: inline-block;
+        float: right;
+        clear: both;
+      }
+      .tier-green { background: #e8f5e9; color: #2e7d32; }
+      .tier-yellow { background: #fff8e1; color: #f57f17; }
+      .tier-red { background: #fff0f2; color: var(--primary); }
+      .tier-empty { display: none; }
+      .score-result.active {
+        background: #f9f9f9;
+        border-radius: 4px;
+        padding: 10px 8px;
+        margin: 0 -8px;
+      }
+
+      /* Download/Print button */
+      .download-bar {
+        text-align: center;
+        margin: 40px 0 0 0;
+        padding: 32px;
+        background: var(--light);
+        border-radius: 8px;
+        border: 1px dashed #ccc;
+      }
+      .download-bar p {
+        margin: 0 0 16px 0;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .download-btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: #fff;
+        border: none;
+        padding: 14px 36px;
+        border-radius: 4px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .download-btn:hover {
+        background-color: #a51628;
+      }
+      .download-note {
+        margin: 12px 0 0 0 !important;
+        font-family: 'Open Sans', sans-serif !important;
+        font-size: 12px !important;
+        color: #aaa !important;
+        text-transform: none !important;
+        letter-spacing: 0 !important;
+        font-weight: 400 !important;
+      }
+
+      /* Scoring result items with colored left dot */
+      .score-result {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .score-result:last-child { border-bottom: none; }
+      .score-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+      .dot-green { background: #2e7d32; }
+      .dot-yellow { background: #f57f17; }
+      .dot-red { background: var(--primary); }
+
+      @media print {
+        body {
+          padding: 16px 48px;
+          max-width: 100%;
+        }
+        .download-bar { display: none; }
+        .step-card { break-inside: avoid; }
+        .scorecard-section { break-before: page; }
+        .final-offer { break-inside: avoid; }
+        a.btn-primary, a.btn-secondary {
+          color: #ffffff !important;
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <div class="header">
+      <span class="company-name">Backend Operators</span>
+      <h1>THE BACKEND BLUEPRINT</h1>
+      <p class="subtitle">5 Steps to Fix Your Business &amp; Reclaim Your Freedom</p>
+    </div>
+    <div class="intro">
+      <h2>Introduction: The Infrastructure Gap</h2>
+      <p>
+        Most founders don't have a "growth" problem; they have a capacity problem. You've likely reached a plateau where
+        working harder no longer equals growing faster. To break through, you must stop being the motor of the business
+        and start being the pilot.
+      </p>
+      <p>
+        This roadmap is designed to transition you from a chaotic "one-person show" to a streamlined Growth Engine. We
+        are going to build a business that breathes, even when you aren't in the room.
+      </p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step-card">
+      <div class="step-label">Step 1 of 5</div>
+      <h3><span>1</span> IDENTITY (The Foundation)</h3>
+      <p>
+        <strong>Why start here?</strong> If you don't know exactly who you are or who you serve, your marketing will be
+        expensive and your systems will be confusing. Identity is your "North Star." It ensures every automation and
+        team member moves in the same direction.
+      </p>
+      <p><strong>The Brand Kit Workshop — Answer these to build your foundation:</strong></p>
+      <ul>
+        <li><strong>Mission Statement:</strong> What specific change are you creating in the world right now?</li>
+        <li><strong>Vision Statement:</strong> Where will this business be in 5 years?</li>
+        <li><strong>Brand Purpose:</strong> Why does this exist beyond making money?</li>
+        <li>
+          <strong>Target Audience / Avatar:</strong> What is the one specific problem your ideal client stays awake at
+          night worrying about?
+        </li>
+        <li><strong>Brand Positioning:</strong> Why should someone choose you over a cheaper competitor?</li>
+        <li>
+          <strong>Brand Personality:</strong> If your brand was a person, are they the "Strict Professor" or the
+          "Supportive Coach"?
+        </li>
+        <li>
+          <strong>Core Brand Feel:</strong> When a client lands on your page, do they feel Safe, Excited, or Relieved?
+        </li>
+        <li><strong>Brand Promise:</strong> What is the one result you guarantee every single time?</li>
+        <li><strong>Brand Voice &amp; Tone:</strong> Are you professional and academic, or casual and "punny"?</li>
+        <li>
+          <strong>Word Choices / CTA:</strong> What "power words" does your audience use? (e.g., "ROI" vs. "Peace of
+          Mind").
+        </li>
+      </ul>
+      <div class="pro-tip">
+        💡 <strong>Expert Pro-Tip:</strong> Define your "Anti-Avatar." Explicitly list who you don't want to work with.
+        This saves your backend team hundreds of hours in customer support and "bad fit" headaches.
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-card">
+      <div class="step-label">Step 2 of 5</div>
+      <h3><span>2</span> ATTRACTION (The Marketing Engine)</h3>
+      <p>
+        <strong>Why it's helpful:</strong> Attraction is about recognition. When your visuals and content are
+        consistent, you build "compound trust." You stop chasing clients and start attracting them.
+      </p>
+      <ul>
+        <li>
+          <strong>Color Psychology:</strong> Use colors to trigger emotion (e.g., Blue for trust, Green for growth).
+        </li>
+        <li><strong>Fonts &amp; Logo:</strong> Keep it legible. If it's hard to read, it's hard to buy.</li>
+        <li>
+          <strong>Website &amp; Landing Pages:</strong> Your website is your storefront; your landing pages are your
+          "closers."
+        </li>
+        <li>
+          <strong>Social Media &amp; Newsletters:</strong> These are your "Owned Media." While algorithms change, your email
+          list is an asset you control.
+        </li>
+      </ul>
+      <div class="pro-tip">
+        💡 <strong>Expert Pro-Tip:</strong> The "Loom" Strategy. Don't just write; show. Use screen recordings to solve
+        a specific problem for your audience. It builds "Technical Authority" faster than a 2,000-word essay.
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-card">
+      <div class="step-label">Step 3 of 5</div>
+      <h3><span>3</span> INFRASTRUCTURE (The Digital Architecture)</h3>
+      <p>
+        <strong>Why it's helpful:</strong> This is where you trade "Manual Labor" for "Digital Assets." Systems are the
+        "set it and forget it" part of your business.
+      </p>
+      <ul>
+        <li>
+          <strong>CRM (The Brain):</strong> A central hub for every lead. If it isn't in the CRM, it didn't happen.
+        </li>
+        <li><strong>Sales Funnels:</strong> A step-by-step journey that leads a stranger to a sale automatically.</li>
+        <li><strong>Billing Systems:</strong> Eliminate "payment friction" with automated invoicing and reminders.</li>
+        <li>
+          <strong>Automation:</strong> Use tools like Make or Zapier to connect your apps so you never copy-paste data
+          again.
+        </li>
+      </ul>
+      <div class="pro-tip">
+        💡 <strong>Expert Pro-Tip:</strong> The "Golden Hour" Automation. Set up a system that sends a personal-feeling
+        message within 60 minutes of a lead signing up. Conversion rates drop by 400% if you wait longer than an hour.
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-card">
+      <div class="step-label">Step 4 of 5</div>
+      <h3><span>4</span> EXECUTION (The Power of People)</h3>
+      <p><strong>Why it's helpful:</strong> You cannot scale alone. You need "Who," not "How."</p>
+      <ul>
+        <li>
+          <strong>The Generalist Business Manager:</strong> Your "Right Hand" who handles operations and basic tech.
+        </li>
+        <li>
+          <strong>Core Team Members:</strong> As you grow, add a Content Creator, a Tech Lead, and a Lead Gen
+          Specialist.
+        </li>
+        <li>
+          <strong>The Holy Grail (SOPs):</strong> Standard Operating Procedures. If a task isn't documented, it's a
+          "secret" only you know. Record a video of the task, then have your manager turn it into a checklist.
+        </li>
+      </ul>
+      <div class="pro-tip">
+        🚀 <strong>The Shortcut:</strong> Hiring is a full-time job. Backend Operators offers Talent Placement. We find,
+        vet, and train your team for you, so you only see the top 1% of talent.
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-card">
+      <div class="step-label">Step 5 of 5</div>
+      <h3><span>5</span> EVOLUTION (The Optimization Loop)</h3>
+      <p>
+        <strong>Why it's helpful:</strong> Success is a moving target. The version of your business that got you to
+        $10k/month won't get you to $100k/month.
+      </p>
+      <ul>
+        <li>
+          <strong>The "Just Do It" Rule:</strong> Perfection is the enemy of profit. A "good" system running today is
+          better than a "perfect" one that never launches.
+        </li>
+        <li><strong>Assess &amp; Improve:</strong> Every month, look at your analytics. Is a funnel leaking? Fix it.</li>
+        <li>
+          <strong>Failure is Data:</strong> Every successful founder started with a messy backend. They didn't quit;
+          they optimized.
+        </li>
+      </ul>
+      <div class="pro-tip">
+        💡 <strong>Expert Pro-Tip:</strong> Move to "Management by Dashboard." If you can't see your business health
+        (Leads, Sales, Retention) on one screen, you aren't leading—you're guessing.
+      </div>
+    </div>
+
+    <!-- SCORECARD SECTION -->
+    <div class="scorecard-section">
+      <h2>THE SCALABILITY SCORECARD</h2>
+      <p class="scorecard-subtitle">Rate yourself on a scale of 1-5 (1 = Not at all, 5 = Absolutely)</p>
+
+      <div class="scorecard-grid">
+        <div class="scorecard-item">
+          <span class="scorecard-text">1. I can go on vacation for 7 days without my business stopping.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">2. My leads are automatically captured and nurtured in a CRM.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">3. I know exactly how much it costs me to acquire one new client.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">4. Every repetitive task in my business has a written or video SOP.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">5. I spend less than 20% of my day on administrative/backend work.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">6. My tools (Email, CRM, Billing) are all integrated and "talk" to each other.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">7. I have a trusted "Right Hand" person managing my daily operations.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">8. I make business decisions based on data/dashboards, not "gut feelings."</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">9. My onboarding process for new clients is 100% automated.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+        <div class="scorecard-item">
+          <span class="scorecard-text">10. I am focusing 80% of my time on high-level growth and strategy.</span>
+          <input type="number" class="score-box" min="1" max="5" placeholder="–" oninput="calcTotal()">
+        </div>
+      </div>
+
+      <div class="score-total-row">
+        <span>TOTAL SCORE:</span>
+        <div class="score-total-box" id="totalScore">15</div>
+        <span>/ 50</span>
+      </div>
+      <div style="text-align:right; margin-top:8px;">
+        <span class="score-tier-label tier-red" id="tierLabel">🚨 You Are the System — Audit Critical</span>
+      </div>
+
+      <div class="scoring-results">
+        <h4>Scoring Guide:</h4>
+        <div class="score-result">
+          <div class="score-dot dot-green"></div>
+          <div><strong>40–50: You are an Operator!</strong> You have a scalable machine. Keep optimizing.</div>
+        </div>
+        <div class="score-result">
+          <div class="score-dot dot-yellow"></div>
+          <div><strong>25–39: You have a business, but it's "leaky."</strong> You're likely working too hard for every dollar. Time to systematize.</div>
+        </div>
+        <div class="score-result active">
+          <div class="score-dot dot-red"></div>
+          <div><strong>Below 25: You are the "System."</strong> You are at high risk of burnout and your growth is capped by your own hours. An audit is critical.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL OFFER CTA SECTION -->
+    <div class="final-offer">
+      <h2>The "Chaos Tax" Audit</h2>
+      <p>
+        Every day you spend doing manual admin is a "tax" on your growth. If you scored below a 40, your backend is
+        costing you money. Claim Your Free Backend Audit. We will go through this 5-step roadmap with you personally and
+        identify exactly where to Automate, Delegate, and Eliminate.
+      </p>
+
+      <div class="cta-container">
+        <a href="https://calendar.app.google/g9cYXxysG1zERyDcA" class="btn-primary" target="_blank" rel="noopener noreferrer">BOOK YOUR AUDIT CALL NOW</a>
+        <a href="https://calendar.app.google/ascwF8ayTYsKGg3t5" class="btn-secondary" target="_blank" rel="noopener noreferrer">BOOK A DISCOVERY CALL</a>
+      </div>
+    </div>
+
+    <!-- DOWNLOAD AS PDF BAR -->
+    <div class="download-bar">
+      <p>🖶 Ready to save your results?</p>
+      <button class="download-btn" onclick="window.print()">Download as PDF</button>
+      <p class="download-note">Click the button above → In the print dialog, choose <strong>"Save as PDF"</strong> as your destination.</p>
+    </div>
+
+    <div class="footer">Powered by Backend Operators</div>
+
+  <script>
+    function calcTotal() {
+      const inputs = document.querySelectorAll('.score-box');
+      let total = 0;
+      let filled = 0;
+      inputs.forEach(input => {
+        let val = parseInt(input.value);
+        if (!isNaN(val)) {
+          // Clamp value between 1 and 5
+          if (val < 1) { input.value = 1; val = 1; }
+          if (val > 5) { input.value = 5; val = 5; }
+          total += val;
+          filled++;
+        }
+      });
+
+      const scoreEl = document.getElementById('totalScore');
+      const tierEl = document.getElementById('tierLabel');
+      const results = document.querySelectorAll('.score-result');
+
+      if (filled === 0) {
+        scoreEl.textContent = '–';
+        tierEl.className = 'score-tier-label tier-empty';
+        tierEl.textContent = '';
+        results.forEach(r => r.classList.remove('active'));
+        return;
+      }
+
+      scoreEl.textContent = total;
+
+      // Remove active from all
+      results.forEach(r => r.classList.remove('active'));
+
+      if (total >= 40) {
+        tierEl.className = 'score-tier-label tier-green';
+        tierEl.textContent = '✅ You are an Operator!';
+        results[0].classList.add('active');
+      } else if (total >= 25) {
+        tierEl.className = 'score-tier-label tier-yellow';
+        tierEl.textContent = '⚠️ Leaky Business — Time to Systematize';
+        results[1].classList.add('active');
+      } else {
+        tierEl.className = 'score-tier-label tier-red';
+        tierEl.textContent = '🚨 You Are the System — Audit Critical';
+        results[2].classList.add('active');
+      }
+    }
+  </script>
+  
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body></html>
